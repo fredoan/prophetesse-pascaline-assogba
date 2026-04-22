@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prophétesse Pascaline ASSOGBA | Ministère ORIGIGI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose-deep: #c2185b;
+    --rose-main: #e91e8c;
+    --rose-light: #f48fb1;
+    --rose-pale: #fce4ec;
+    --rose-blush: #fdf0f5;
+    --gold: #d4af37;
+    --gold-light: #f5e18a;
+    --gold-dark: #9a7b12;
+    --white: #ffffff;
+    --dark: #1a0a10;
+    --text-dark: #2d1520;
+    --text-mid: #6b3050;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── LOADER ─── */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: #0d0007;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.8s, visibility 0.8s;
+  }
+  #loader.hide { opacity: 0; visibility: hidden; }
+
+  .loader-cross {
+    width: 60px; height: 60px;
+    position: relative; margin-bottom: 24px;
+    animation: rotateCross 2s linear infinite;
+  }
+  .loader-cross::before, .loader-cross::after {
+    content: ''; position: absolute;
+    background: linear-gradient(135deg, var(--rose-main), var(--gold));
+    border-radius: 4px;
+  }
+  .loader-cross::before { width: 12px; height: 60px; left: 50%; transform: translateX(-50%); }
+  .loader-cross::after { width: 60px; height: 12px; top: 50%; transform: translateY(-50%); }
+  @keyframes rotateCross { to { transform: rotate(360deg); } }
+
+  .loader-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; letter-spacing: 4px;
+    color: var(--gold-light);
+    animation: pulseText 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseText { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  /* ─── PARTICLES ─── */
+  #particles-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(13,0,7,0.95), transparent);
+    transition: background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(13,0,7,0.97);
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+    padding: 12px 5%;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--rose-main), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 101;
+  }
+  .hamburger span {
+    width: 26px; height: 2px;
+    background: var(--gold); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(13,0,7,0.98);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--white);
+    text-decoration: none; letter-spacing: 2px;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--rose-main); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(233,30,140,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(212,175,55,0.12) 0%, transparent 50%),
+                linear-gradient(135deg, #0d0007 0%, #1a0012 50%, #0a0005 100%);
+  }
+
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(233,30,140,0.12), transparent 70%);
+    border-radius: 50%;
+    top: 50%; left: 55%; transform: translate(-50%,-50%);
+    animation: floatGlow 6s ease-in-out infinite;
+  }
+  @keyframes floatGlow { 0%,100%{transform:translate(-50%,-50%) scale(1);} 50%{transform:translate(-50%,-55%) scale(1.08);} }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 60px;
+    padding: 120px 6% 80px;
+    width: 100%; max-width: 1300px; margin: 0 auto;
+  }
+
+  .hero-text { animation: fadeInLeft 1s ease 0.5s both; }
+  @keyframes fadeInLeft { from{opacity:0;transform:translateX(-40px);} to{opacity:1;transform:translateX(0);} }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(233,30,140,0.1));
+    border: 1px solid rgba(212,175,55,0.4);
+    padding: 6px 18px; border-radius: 100px;
+    font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 20px;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%,100%{border-color:rgba(212,175,55,0.4);} 50%{border-color:rgba(212,175,55,0.9);} }
+
+  .hero-subtitle-top {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic; color: var(--rose-light);
+    margin-bottom: 10px; letter-spacing: 1px;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    background: linear-gradient(135deg, #ffffff 0%, var(--rose-light) 40%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .hero-name span { display: block; }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    color: var(--gold-light);
+    font-style: italic; letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 0.88rem; line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px; margin-bottom: 36px;
+  }
+
+  .hero-verse {
+    border-left: 3px solid var(--rose-main);
+    padding-left: 16px; margin-bottom: 36px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic;
+    color: rgba(255,255,255,0.7); line-height: 1.6;
+  }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose-main));
+    color: white; border: none; border-radius: 100px;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    box-shadow: 0 8px 30px rgba(233,30,140,0.4);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(233,30,140,0.5); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    padding: 13px 32px;
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid rgba(212,175,55,0.5);
+    border-radius: 100px;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    background: rgba(212,175,55,0.1);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* Hero image */
+  .hero-image-wrap {
+    display: flex; justify-content: center;
+    position: relative;
+    animation: fadeInRight 1s ease 0.7s both;
+  }
+  @keyframes fadeInRight { from{opacity:0;transform:translateX(40px);} to{opacity:1;transform:translateX(0);} }
+
+  .hero-frame {
+    position: relative; width: 420px; height: 520px;
+  }
+
+  .hero-frame-deco {
+    position: absolute; inset: -16px;
+    border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 220px 220px 180px 180px;
+    animation: rotateDeco 20s linear infinite;
+  }
+  .hero-frame-deco-2 {
+    position: absolute; inset: -30px;
+    border: 1px solid rgba(233,30,140,0.15);
+    border-radius: 220px 220px 180px 180px;
+    animation: rotateDeco 30s linear infinite reverse;
+  }
+  @keyframes rotateDeco { to{transform:rotate(360deg);} }
+
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 200px 200px 160px 160px;
+    border: 3px solid rgba(233,30,140,0.3);
+    display: block;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    border-radius: 200px 200px 160px 160px;
+    background: linear-gradient(160deg, rgba(233,30,140,0.2), rgba(212,175,55,0.1), rgba(194,24,91,0.2));
+    border: 3px solid rgba(233,30,140,0.4);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    position: relative; overflow: hidden;
+  }
+  .hero-img-placeholder::before {
+    content: '✟'; font-size: 5rem; color: rgba(212,175,55,0.3);
+    position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+  }
+  .hero-img-placeholder-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: rgba(255,255,255,0.4);
+    text-align: center; margin-top: 60%;
+  }
+
+  .hero-glow-circle {
+    position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+    width: 350px; height: 100px;
+    background: radial-gradient(ellipse, rgba(233,30,140,0.4), transparent 70%);
+    filter: blur(20px);
+  }
+
+  .stats-row {
+    display: flex; gap: 32px; margin-top: 40px;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--gold-light); display: block;
+  }
+  .stat-label {
+    font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; z-index: 1; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: clamp(40px, 6vw, 70px);
+  }
+  .section-badge {
+    display: inline-block;
+    font-size: 0.65rem; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-title .accent {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--rose-main), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-line {
+    width: 60px; height: 2px; margin: 0 auto;
+    background: linear-gradient(90deg, var(--rose-main), var(--gold));
+    border-radius: 2px;
+  }
+  .section-sub {
+    margin-top: 16px;
+    font-size: 0.9rem; line-height: 1.7;
+    color: rgba(255,255,255,0.5); max-width: 550px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    padding: clamp(80px, 10vw, 130px) 6%;
+    background: linear-gradient(180deg, #0d0007 0%, #120009 100%);
+  }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 70px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-container {
+    width: 100%; aspect-ratio: 3/4;
+    border-radius: 8px;
+    overflow: hidden; position: relative;
+  }
+  .about-img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.6s;
+  }
+  .about-img:hover { transform: scale(1.03); }
+
+  .about-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, rgba(233,30,140,0.25), rgba(212,175,55,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; color: rgba(255,255,255,0.1);
+  }
+
+  .about-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,0,7,0.6) 0%, transparent 60%);
+  }
+
+  .about-card-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: linear-gradient(135deg, rgba(194,24,91,0.9), rgba(233,30,140,0.8));
+    border: 1px solid rgba(212,175,55,0.3);
+    padding: 20px 24px; border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .about-card-float .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--gold-light); line-height: 1;
+  }
+  .about-card-float .lbl {
+    font-size: 0.72rem; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.8);
+    margin-top: 4px;
+  }
+
+  .about-deco {
+    position: absolute; top: -20px; left: -20px;
+    width: 80px; height: 80px;
+    border: 2px solid rgba(212,175,55,0.2);
+    border-radius: 50%;
+  }
+  .about-deco::before {
+    content: '✟'; position: absolute;
+    font-size: 1.5rem; color: rgba(212,175,55,0.4);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+  }
+
+  .about-content {}
+
+  .about-title-small {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-style: italic; color: var(--rose-light);
+    margin-bottom: 8px;
+  }
+
+  .about-title-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff, var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .about-text {
+    font-size: 0.9rem; line-height: 1.9;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 20px;
+  }
+
+  .about-qualities {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin: 28px 0;
+  }
+  .about-quality {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.82rem; color: rgba(255,255,255,0.7);
+  }
+  .quality-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(233,30,140,0.3), rgba(212,175,55,0.2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; flex-shrink: 0;
+    border: 1px solid rgba(233,30,140,0.3);
+  }
+
+  /* ─── MINISTRY ─── */
+  #ministry {
+    padding: clamp(80px, 10vw, 130px) 6%;
+    background: linear-gradient(180deg, #120009 0%, #0a0005 100%);
+  }
+
+  .ministry-inner { max-width: 1200px; margin: 0 auto; }
+
+  .ministry-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .ministry-card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid rgba(233,30,140,0.15);
+    border-radius: 16px; padding: 36px 28px;
+    text-align: center; transition: all 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .ministry-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--rose-main), var(--gold));
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .ministry-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(233,30,140,0.4);
+    box-shadow: 0 20px 60px rgba(233,30,140,0.15);
+  }
+  .ministry-card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(233,30,140,0.2), rgba(212,175,55,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin: 0 auto 20px;
+    border: 1px solid rgba(233,30,140,0.25);
+    transition: all 0.4s;
+  }
+  .ministry-card:hover .card-icon {
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose-main));
+    box-shadow: 0 8px 30px rgba(233,30,140,0.4);
+    border-color: transparent;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: #fff; margin-bottom: 12px;
+  }
+  .card-text {
+    font-size: 0.83rem; line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ─── GALLERY ─── */
+  #gallery {
+    padding: clamp(80px, 10vw, 130px) 6%;
+    background: linear-gradient(180deg, #0a0005 0%, #120009 100%);
+  }
+  .gallery-inner { max-width: 1200px; margin: 0 auto; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+
+  .gallery-item {
+    border-radius: 12px; overflow: hidden;
+    position: relative; cursor: pointer;
+    transition: transform 0.4s;
+  }
+  .gallery-item:first-child {
+    grid-row: span 2;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.6s;
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  .gallery-placeholder {
+    width: 100%;
+    background: linear-gradient(160deg, rgba(233,30,140,0.2), rgba(212,175,55,0.08));
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.15); font-size: 2.5rem;
+  }
+  .gallery-item:first-child .gallery-placeholder { height: 480px; }
+  .gallery-placeholder.short { height: 220px; }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(233,30,140,0.6), transparent);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 20px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic;
+    color: white;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    padding: clamp(80px, 10vw, 130px) 6%;
+    background: linear-gradient(180deg, #120009 0%, #0d0007 100%);
+    overflow: hidden;
+  }
+
+  .testimonials-track-wrap {
+    overflow: hidden; margin: 0 -6%;
+  }
+  .testimonials-track {
+    display: flex; gap: 24px; padding: 0 6%;
+    animation: scrollTrack 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes scrollTrack { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .testimonials-track:hover { animation-play-state: paused; }
+
+  .testimonial-card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+    border: 1px solid rgba(233,30,140,0.15);
+    border-radius: 16px; padding: 28px 32px;
+    min-width: 340px; max-width: 340px;
+    flex-shrink: 0;
+  }
+  .testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    line-height: 1.7; color: rgba(255,255,255,0.75);
+    margin-bottom: 20px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-deep), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: white; flex-shrink: 0;
+  }
+  .author-name { font-size: 0.85rem; font-weight: 600; color: #fff; }
+  .author-loc { font-size: 0.72rem; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+
+  /* ─── EVENTS ─── */
+  #events {
+    padding: clamp(80px, 10vw, 130px) 6%;
+    background: linear-gradient(180deg, #0d0007 0%, #120009 100%);
+  }
+  .events-inner { max-width: 900px; margin: 0 auto; }
+
+  .event-item {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    gap: 24px; align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+  }
+  .event-item:hover { background: rgba(233,30,140,0.03); margin: 0 -20px; padding: 28px 20px; border-radius: 12px; }
+
+  .event-date {
+    background: linear-gradient(160deg, rgba(233,30,140,0.2), rgba(194,24,91,0.1));
+    border: 1px solid rgba(233,30,140,0.25);
+    border-radius: 10px; padding: 12px; text-align: center;
+  }
+  .event-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: var(--rose-main); line-height: 1;
+  }
+  .event-month {
+    font-size: 0.65rem; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+  }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: #fff; margin-bottom: 6px;
+  }
+  .event-meta {
+    font-size: 0.78rem; color: rgba(255,255,255,0.45);
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .event-meta span { display: flex; align-items: center; gap: 5px; }
+
+  .event-btn {
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 100px;
+    color: var(--gold-light);
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    white-space: nowrap; transition: all 0.3s;
+  }
+  .event-btn:hover {
+    background: rgba(212,175,55,0.1);
+    border-color: var(--gold);
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: clamp(80px, 10vw, 130px) 6%;
+    background: linear-gradient(180deg, #120009 0%, #0a0005 100%);
+  }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 70px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .contact-info {}
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .contact-ico {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(233,30,140,0.2), rgba(212,175,55,0.1));
+    border: 1px solid rgba(233,30,140,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 0.65rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 0.9rem; color: rgba(255,255,255,0.75);
+  }
+
+  .social-links { display: flex; gap: 12px; margin-top: 36px; }
+  .social-link {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: rgba(255,255,255,0.6);
+    text-decoration: none; transition: all 0.3s;
+  }
+  .social-link:hover {
+    border-color: var(--rose-main);
+    color: var(--rose-main);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(233,30,140,0.25);
+  }
+
+  .contact-form {}
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 0.7rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-bottom: 8px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: white; font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem; outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: rgba(233,30,140,0.5);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: #1a0012; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #070003;
+    border-top: 1px solid rgba(212,175,55,0.1);
+    padding: 50px 6% 30px;
+    text-align: center; position: relative; z-index: 1;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--rose-main), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .footer-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1rem;
+    color: rgba(255,255,255,0.35); margin-bottom: 30px;
+  }
+  .footer-links { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+  .footer-links a {
+    font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.72rem; color: rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 24px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .golden-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 auto 50px; max-width: 400px; justify-content: center;
+  }
+  .golden-divider-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent);
+  }
+  .golden-divider-icon { color: var(--gold); font-size: 1rem; }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .ministry-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { gap: 40px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-content {
+      grid-template-columns: 1fr;
+      padding: 100px 5% 60px;
+      text-align: center;
+    }
+    .hero-image-wrap { order: -1; }
+    .hero-frame { width: 280px; height: 350px; }
+    .hero-btns { justify-content: center; }
+    .stats-row { justify-content: center; }
+    .hero-desc { margin: 0 auto 28px; }
+    .hero-verse { text-align: left; }
+
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-container { aspect-ratio: 4/3; }
+    .about-card-float { right: 10px; }
+
+    .ministry-grid { grid-template-columns: 1fr; }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .gallery-item:first-child { grid-row: span 1; }
+    .gallery-item:first-child .gallery-placeholder { height: 220px; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .event-item {
+      grid-template-columns: 65px 1fr;
+      grid-template-rows: auto auto;
+    }
+    .event-btn { grid-column: 2; }
+  }
+
+  @media (max-width: 480px) {
+    .about-qualities { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-cross"></div>
+  <div class="loader-text">MINISTÈRE ORIGIGI</div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Prophétesse Pascaline</div>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#ministry">Ministère</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#testimonials">Témoignages</a></li>
+    <li><a href="#events">Événements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">À Propos</a>
+  <a href="#ministry" onclick="closeMobile()">Ministère</a>
+  <a href="#gallery" onclick="closeMobile()">Galerie</a>
+  <a href="#testimonials" onclick="closeMobile()">Témoignages</a>
+  <a href="#events" onclick="closeMobile()">Événements</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Servante de l'Éternel ✦</div>
+      <p class="hero-subtitle-top">Bienvenue dans l'univers spirituel de</p>
+      <h1 class="hero-name">
+        <span>Prophétesse</span>
+        <span>Pascaline</span>
+        <span>Assogba</span>
+      </h1>
+      <p class="hero-tagline">Épouse du Prophète Dr. Wilfried ASSOGBA</p>
+      <p class="hero-desc">
+        Co-fondatrice du Ministère International de la Transfiguration de Christ (MITC),
+        elle porte la Parole de Dieu avec puissance, grâce et amour au Bénin et à travers le monde.
+      </p>
+      <div class="hero-verse">
+        « Qui peut trouver une femme vertueuse ? Elle a bien plus de valeur que les perles. »
+        <br><small style="color:var(--gold-light);">— Proverbes 31:10</small>
+      </div>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary"><span>📲 Nous Contacter</span></a>
+        <a href="#ministry" class="btn-outline">Découvrir le Ministère</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">4.7K+</span>
+          <span class="stat-label">Abonnés</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2.9K+</span>
+          <span class="stat-label">Publications</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2026</span>
+          <span class="stat-label">Année de Règne</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image-wrap">
+      <div class="hero-frame">
+        <div class="hero-frame-deco"></div>
+        <div class="hero-frame-deco-2"></div>
+        <img src="pha.jpg" alt="Prophétesse Pascaline Assogba" class="hero-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="hero-img-placeholder" style="display:none;">
+          <div class="hero-img-placeholder-text">Prophétesse Pascaline Assogba</div>
+        </div>
+        <div class="hero-glow-circle"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-container">
+        <img src="phb.jpg" alt="Prophétesse Pascaline" class="about-img"
+             onerror="this.outerHTML='<div class=\'about-img-placeholder\'>✟</div>'">
+        <div class="about-img-overlay"></div>
+      </div>
+      <div class="about-card-float">
+        <div class="num">MITC</div>
+        <div class="lbl">Ministère ORIGIGI</div>
+      </div>
+      <div class="about-deco"></div>
+    </div>
+
+    <div class="about-content reveal reveal-delay-2">
+      <p class="about-title-small">Son histoire</p>
+      <h2 class="about-title-big">Une Femme de Dieu<br>au Cœur Ardent</h2>
+      <p class="about-text">
+        La Prophétesse Pascaline ASSOGBA est une femme de foi remarquable,
+        co-ministre aux côtés de son époux le Prophète Docteur Wilfried ASSOGBA,
+        fondateur du <strong style="color:var(--rose-light);">Ministère International de la Transfiguration de Christ (MITC)</strong>,
+        aussi connu sous le nom de <strong style="color:var(--gold-light);">ORIGIGI</strong>, basé à Cotonou, Bénin.
+      </p>
+      <p class="about-text">
+        Servante dévouée de l'Éternel, elle accompagne les fidèles dans leur marche spirituelle
+        à travers la prière, la prophétie et l'enseignement de la Parole. Son ministère rayonne
+        sur HOPE TV BÉNIN et touche des milliers d'âmes à travers l'Afrique et le monde.
+      </p>
+      <div class="about-qualities">
+        <div class="about-quality"><div class="quality-icon">🙏</div>Femme de Prière</div>
+        <div class="about-quality"><div class="quality-icon">✨</div>Prophétesse</div>
+        <div class="about-quality"><div class="quality-icon">📖</div>Enseignante de la Parole</div>
+        <div class="about-quality"><div class="quality-icon">🌍</div>Ministère International</div>
+        <div class="about-quality"><div class="quality-icon">📺</div>HOPE TV Bénin</div>
+        <div class="about-quality"><div class="quality-icon">👑</div>Ambassadrice du Christ</div>
+      </div>
+      <a href="#contact" class="btn-primary"><span>✉ Prendre Contact</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MINISTRY ═══ -->
+<section id="ministry">
+  <div class="ministry-inner">
+    <div class="section-header reveal">
+      <div class="section-badge">✦ Notre Mission ✦</div>
+      <h2 class="section-title">Le Ministère <span class="accent">ORIGIGI</span></h2>
+      <div class="section-line"></div>
+      <p class="section-sub">
+        Ministère International de la Transfiguration de Christ — une lumière pour les nations,
+        portant l'Évangile avec puissance et autorité.
+      </p>
+    </div>
+
+    <div class="ministry-grid">
+      <div class="ministry-card reveal reveal-delay-1">
+        <div class="card-icon">🔥</div>
+        <h3 class="card-title">Prière & Prophétie</h3>
+        <p class="card-text">Des cultes de prière puissants qui libèrent les captifs, brisent les chaînes et ouvrent les portes du ciel pour les fidèles.</p>
+      </div>
+      <div class="ministry-card reveal reveal-delay-2">
+        <div class="card-icon">📖</div>
+        <h3 class="card-title">Enseignement Biblique</h3>
+        <p class="card-text">Un enseignement profond et révélateur de la Parole de Dieu, guidant chaque croyant vers la maturité spirituelle et la victoire.</p>
+      </div>
+      <div class="ministry-card reveal reveal-delay-3">
+        <div class="card-icon">🌍</div>
+        <h3 class="card-title">Évangélisation</h3>
+        <p class="card-text">La vision de porter l'Évangile de Jésus-Christ au-delà des frontières du Bénin, touchant des nations entières pour la gloire de Dieu.</p>
+      </div>
+      <div class="ministry-card reveal reveal-delay-1">
+        <div class="card-icon">📺</div>
+        <h3 class="card-title">HOPE TV Bénin</h3>
+        <p class="card-text">Un média au service de Dieu diffusant la Parole, les cultes et les messages prophétiques en direct et en replay pour des milliers d'âmes.</p>
+      </div>
+      <div class="ministry-card reveal reveal-delay-2">
+        <div class="card-icon">💒</div>
+        <h3 class="card-title">Vie Communautaire</h3>
+        <p class="card-text">Une famille spirituelle unie à Cotonou et à travers le monde, où l'amour fraternel, la foi et la croissance spirituelle sont au cœur de tout.</p>
+      </div>
+      <div class="ministry-card reveal reveal-delay-3">
+        <div class="card-icon">👑</div>
+        <h3 class="card-title">Croisades & Concerts</h3>
+        <p class="card-text">Des croisades d'évangélisation et d'intercession organisées au Bénin et dans les nations voisines, marquées par des miracles et des transformations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="section-header reveal">
+      <div class="section-badge">✦ Moments Forts ✦</div>
+      <h2 class="section-title">La <span class="accent">Galerie</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="phc.jpg" alt="Prophétesse Pascaline" style="height:480px;width:100%;object-fit:cover;"
+             onerror="this.outerHTML='<div class=\'gallery-placeholder\' style=\'height:480px\'>✟</div>'">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Prophétesse Pascaline ASSOGBA</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="phd.jpg" alt="Ministère ORIGIGI" class="gallery-placeholder short" style="height:220px;width:100%;object-fit:cover;"
+             onerror="this.outerHTML='<div class=\'gallery-placeholder short\'>✟</div>'">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Ministère ORIGIGI</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="phe.jpg" alt="En ministère" style="height:220px;width:100%;object-fit:cover;"
+             onerror="this.outerHTML='<div class=\'gallery-placeholder short\'>✟</div>'">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">En Ministère</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="phb.jpg" alt="Culte MITC" style="height:220px;width:100%;object-fit:cover;"
+             onerror="this.outerHTML='<div class=\'gallery-placeholder short\'>✟</div>'">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Culte MITC</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="pha.jpg" alt="Prophétesse" style="height:220px;width:100%;object-fit:cover;"
+             onerror="this.outerHTML='<div class=\'gallery-placeholder short\'>✟</div>'">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Femme de Dieu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-badge">✦ Ce que disent les fidèles ✦</div>
+    <h2 class="section-title">Des <span class="accent">Témoignages</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="testimonials-track-wrap">
+    <div class="testimonials-track" id="testimonialTrack">
+      <!-- Cards x2 for infinite loop -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« La Prophétesse Pascaline est une femme de Dieu extraordinaire. Sa prière a changé ma vie et ouvert des portes que je croyais fermées à jamais. »</p>
+        <div class="testimonial-author"><div class="author-avatar">AM</div><div><div class="author-name">Aimé Metonou</div><div class="author-loc">Cotonou, Bénin</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« Après des années de combat spirituel, c'est à travers son intercession que j'ai trouvé la délivrance complète. Gloire à Dieu pour ce ministère ! »</p>
+        <div class="testimonial-author"><div class="author-avatar">GK</div><div><div class="author-name">Gloria Kossou</div><div class="author-loc">Lomé, Togo</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« La Prophétesse Pascaline a un don prophétique qui touche le fond du cœur. Elle parle ce que Dieu dit sans compromis et avec beaucoup d'amour. »</p>
+        <div class="testimonial-author"><div class="author-avatar">JH</div><div><div class="author-name">Jordan Hounsounou</div><div class="author-loc">Abidjan, Côte d'Ivoire</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« HOPE TV Bénin m'a sauvé spirituellement. Je suivais les cultes depuis Paris et Dieu m'a rencontré. Le couple ASSOGBA est une bénédiction pour les nations. »</p>
+        <div class="testimonial-author"><div class="author-avatar">PA</div><div><div class="author-name">Phanie Akoete</div><div class="author-loc">Paris, France</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« Son enseignement sur la famille m'a transformé. Je suis arrivé brisé, Dieu m'a restauré à travers le ministère ORIGIGI. Merci Prophétesse ! »</p>
+        <div class="testimonial-author"><div class="author-avatar">RD</div><div><div class="author-name">Roland Dossou</div><div class="author-loc">Porto-Novo, Bénin</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« Une femme sage, aimante et pleine du Saint-Esprit. Sa simple présence rayonne la paix de Dieu. Je recommande ce ministère à tous. »</p>
+        <div class="testimonial-author"><div class="author-avatar">JG</div><div><div class="author-name">Jessica Gloria Gonon</div><div class="author-loc">Cotonou, Bénin</div></div></div>
+      </div>
+      <!-- Duplicate for loop -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« La Prophétesse Pascaline est une femme de Dieu extraordinaire. Sa prière a changé ma vie et ouvert des portes que je croyais fermées à jamais. »</p>
+        <div class="testimonial-author"><div class="author-avatar">AM</div><div><div class="author-name">Aimé Metonou</div><div class="author-loc">Cotonou, Bénin</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« Après des années de combat spirituel, c'est à travers son intercession que j'ai trouvé la délivrance complète. Gloire à Dieu pour ce ministère ! »</p>
+        <div class="testimonial-author"><div class="author-avatar">GK</div><div><div class="author-name">Gloria Kossou</div><div class="author-loc">Lomé, Togo</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« La Prophétesse Pascaline a un don prophétique qui touche le fond du cœur. Elle parle ce que Dieu dit sans compromis et avec beaucoup d'amour. »</p>
+        <div class="testimonial-author"><div class="author-avatar">JH</div><div><div class="author-name">Jordan Hounsounou</div><div class="author-loc">Abidjan, Côte d'Ivoire</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« HOPE TV Bénin m'a sauvé spirituellement. Je suivais les cultes depuis Paris et Dieu m'a rencontré. Le couple ASSOGBA est une bénédiction pour les nations. »</p>
+        <div class="testimonial-author"><div class="author-avatar">PA</div><div><div class="author-name">Phanie Akoete</div><div class="author-loc">Paris, France</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« Son enseignement sur la famille m'a transformé. Je suis arrivé brisé, Dieu m'a restauré à travers le ministère ORIGIGI. Merci Prophétesse ! »</p>
+        <div class="testimonial-author"><div class="author-avatar">RD</div><div><div class="author-name">Roland Dossou</div><div class="author-loc">Porto-Novo, Bénin</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">« Une femme sage, aimante et pleine du Saint-Esprit. Sa simple présence rayonne la paix de Dieu. Je recommande ce ministère à tous. »</p>
+        <div class="testimonial-author"><div class="author-avatar">JG</div><div><div class="author-name">Jessica Gloria Gonon</div><div class="author-loc">Cotonou, Bénin</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EVENTS ═══ -->
+<section id="events">
+  <div class="events-inner">
+    <div class="section-header reveal">
+      <div class="section-badge">✦ Agenda 2026 ✦</div>
+      <h2 class="section-title">Nos <span class="accent">Événements</span></h2>
+      <div class="section-line"></div>
+      <p class="section-sub">2026 — Année de Règne et de Prospérité. Rejoignez-nous lors des prochains rassemblements spirituels.</p>
+    </div>
+
+    <div class="event-item reveal">
+      <div class="event-date"><div class="event-day">02</div><div class="event-month">Mai</div></div>
+      <div>
+        <div class="event-title">Culte de Délivrance & Prophétie</div>
+        <div class="event-meta">
+          <span>📍 Cotonou, Bénin</span>
+          <span>🕐 18h00</span>
+          <span>📺 HOPE TV Live</span>
+        </div>
+      </div>
+      <a href="#contact" class="event-btn">S'inscrire</a>
+    </div>
+
+    <div class="event-item reveal reveal-delay-1">
+      <div class="event-date"><div class="event-day">15</div><div class="event-month">Mai</div></div>
+      <div>
+        <div class="event-title">Nuit de Prière — Victoire & Règne</div>
+        <div class="event-meta">
+          <span>📍 Ministère ORIGIGI, Cotonou</span>
+          <span>🕐 21h00 — Aube</span>
+        </div>
+      </div>
+      <a href="#contact" class="event-btn">S'inscrire</a>
+    </div>
+
+    <div class="event-item reveal reveal-delay-2">
+      <div class="event-date"><div class="event-day">07</div><div class="event-month">Jun</div></div>
+      <div>
+        <div class="event-title">Grande Croisade d'Évangélisation</div>
+        <div class="event-meta">
+          <span>📍 Cotonou — Place Publique</span>
+          <span>🕐 16h00</span>
+        </div>
+      </div>
+      <a href="#contact" class="event-btn">S'inscrire</a>
+    </div>
+
+    <div class="event-item reveal reveal-delay-3">
+      <div class="event-date"><div class="event-day">20</div><div class="event-month">Jun</div></div>
+      <div>
+        <div class="event-title">Séminaire Femmes de Valeur 2026</div>
+        <div class="event-meta">
+          <span>📍 Salle des Conférences, Cotonou</span>
+          <span>🕐 09h00</span>
+        </div>
+      </div>
+      <a href="#contact" class="event-btn">S'inscrire</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-badge">✦ Rejoignez-nous ✦</div>
+    <h2 class="section-title">Entrons en <span class="accent">Contact</span></h2>
+    <div class="section-line"></div>
+    <p class="section-sub">Une prière, une demande de consultation prophétique ou rejoindre notre famille spirituelle — nous sommes là pour vous.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-ico">📍</div>
+        <div><div class="contact-label">Adresse</div><div class="contact-value">Ministère ORIGIGI — Cotonou, République du Bénin</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">📺</div>
+        <div><div class="contact-label">Média</div><div class="contact-value">HOPE TV BÉNIN — En direct sur Facebook & YouTube</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">📱</div>
+        <div><div class="contact-label">WhatsApp</div><div class="contact-value">Disponible via la page Facebook officielle</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">🌐</div>
+        <div><div class="contact-label">Facebook</div><div class="contact-value">Prophétesse Pascaline Assogba</div></div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=61560306951941" target="_blank" class="social-link" title="Facebook">𝐟</a>
+        <a href="#" class="social-link" title="YouTube">▶</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+        <a href="#" class="social-link" title="Instagram">📸</a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Votre Prénom</label>
+          <input type="text" placeholder="Jean">
+        </div>
+        <div class="form-group">
+          <label>Votre Nom</label>
+          <input type="text" placeholder="DUPONT">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label>Sujet</label>
+        <select>
+          <option value="">Sélectionnez un sujet</option>
+          <option>Demande de Prière</option>
+          <option>Consultation Prophétique</option>
+          <option>Rejoindre le Ministère</option>
+          <option>Invitation à un Événement</option>
+          <option>Don & Partenariat</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Votre Message</label>
+        <textarea placeholder="Partagez votre besoin, demande de prière ou question..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;border:none;font-size:0.85rem;cursor:pointer;" onclick="handleFormSubmit()"><span>✉ Envoyer le Message</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Prophétesse Pascaline ASSOGBA</div>
+  <p class="footer-sub">Ministère International de la Transfiguration de Christ — ORIGIGI</p>
+  <div class="footer-links">
+    <a href="#about">À Propos</a>
+    <a href="#ministry">Ministère</a>
+    <a href="#gallery">Galerie</a>
+    <a href="#testimonials">Témoignages</a>
+    <a href="#events">Événements</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">
+    © 2026 Prophétesse Pascaline ASSOGBA · Ministère ORIGIGI · Cotonou, Bénin <br>
+    <span style="color:rgba(212,175,55,0.3); font-size:0.65rem; letter-spacing:2px;">
+      2026 — ANNÉE DE RÈGNE ET DE PROSPÉRITÉ
+    </span>
+  </p>
+</footer>
+
+<script>
+// ─── LOADER ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 2000);
+});
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ─── HAMBURGER ───
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.getElementById('mobileMenu').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('mobileMenu')) closeMobile();
+});
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── PARTICLES ───
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.3;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = -Math.random() * 0.4 - 0.1;
+    this.color = Math.random() > 0.6 ? '#e91e8c' : '#d4af37';
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.alpha -= 0.0015;
+    if (this.alpha <= 0 || this.y < -10) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ─── FORM SUBMIT ───
+function handleFormSubmit() {
+  const btn = event.currentTarget;
+  btn.innerHTML = '<span>✅ Message Envoyé !</span>';
+  btn.style.background = 'linear-gradient(135deg,#2e7d32,#4caf50)';
+  setTimeout(() => {
+    btn.innerHTML = '<span>✉ Envoyer le Message</span>';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// ─── SMOOTH SCROLLING ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
